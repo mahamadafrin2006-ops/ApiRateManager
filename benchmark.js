@@ -1,5 +1,4 @@
 import { FixedWindowCounter, SlidingWindowCounter, TokenBucket } from './APIRate.js';
-
 // 10-second window, limit 10 requests.
 // 60 requests total: 30 just before boundary (9900ms) and 30 just after (10050ms).
 const limit = 10;
