@@ -2,7 +2,7 @@ class FixedWindowCounter {
   constructor(limit, windowSeconds) {
     this.limit = limit;
     this.windowMs = windowSeconds * 1000;
-    this.restaurants = new Map(); // restaurantId -> { windowStart, count }
+    this.restaurants = new Map(); //  restaurantId -> { windowStart, count }
   }
 
   allowRequest(restaurantId, nowMs = Date.now()) {
