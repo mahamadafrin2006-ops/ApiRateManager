@@ -25,3 +25,17 @@ console.log(`Total requests sent: ${timestamps.length}`);
 console.log(`FixedWindowCounter   -> allowed: ${fwAllowed}, excess over ${limit}: ${fwExcess} (+${fwOveragePct}%)`);
 console.log(`SlidingWindowCounter -> allowed: ${swAllowed}, excess over ${limit}: ${swExcess}`);
 console.log(`TokenBucket          -> allowed: ${tbAllowed}, excess over ${limit}: ${tbExcess}`);
+
+console.log("\nBenchmark validation:");
+
+console.log(
+  fwAllowed === 20 ? "PASS: Fixed Window" : "FAIL: Fixed Window"
+);
+
+console.log(
+  swAllowed === 10 ? "PASS: Sliding Window" : "FAIL: Sliding Window"
+);
+
+console.log(
+  tbAllowed === 10 ? "PASS: Token Bucket" : "FAIL: Token Bucket"
+);

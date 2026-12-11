@@ -27,32 +27,62 @@ class SlidingWindowCounter {
   constructor(limit, windowSeconds) {
     this.limit = limit;
     this.windowMs = windowSeconds * 1000;
-    // restaurantId -> Map(timestamp -> count)
-    this.history = new Map();
+
+    // restaurantId -> { previousCount, currentCount, windowStart }
+    this.restaurants = new Map();
   }
 
   allowRequest(restaurantId, nowMs = Date.now()) {
-    const windowStart = nowMs - this.windowMs;
-    if (!this.history.has(restaurantId)) {
-      this.history.set(restaurantId, new Map());
-    }
-    const timestamps = this.history.get(restaurantId);
+    const windowStart =
+      Math.floor(nowMs / this.windowMs) * this.windowMs;
 
-    for (const [timestamp] of timestamps.entries()) {
-      if (timestamp <= windowStart) {
-        timestamps.delete(timestamp);
+    let state = this.restaurants.get(restaurantId);
+
+    if (!state) {
+      state = {
+        previousCount: 0,
+        currentCount: 0,
+        windowStart
+      };
+
+      this.restaurants.set(restaurantId, state);
+    }
+
+    const elapsed = nowMs - state.windowStart;
+
+    if (elapsed >= this.windowMs) {
+      if (elapsed >= 2 * this.windowMs) {
+        state.previousCount = 0;
+      } else {
+        state.previousCount = state.currentCount;
       }
+
+      state.currentCount = 0;
+      state.windowStart = windowStart;
     }
 
-    let currentCount = 0;
-    for (const count of timestamps.values()) {
-      currentCount += count;
-    }
+    const elapsedFraction =
+      (nowMs - state.windowStart) / this.windowMs;
 
-    if (currentCount < this.limit) {
-      const currentBucketCount = timestamps.get(nowMs) || 0;
-      timestamps.set(nowMs, currentBucketCount + 1);
-      return { allowed: true, remaining: this.limit - (currentCount + 1) };
+    const estimatedCount =
+      state.previousCount * (1 - elapsedFraction) +
+      state.currentCount;
+
+    // Check the estimated count AFTER adding the next request.
+    if (estimatedCount + 1 <= this.limit) {
+      state.currentCount++;
+
+      const updatedEstimate =
+        state.previousCount * (1 - elapsedFraction) +
+        state.currentCount;
+
+      return {
+        allowed: true,
+        remaining: Math.max(
+          0,
+          Math.floor(this.limit - updatedEstimate)
+        )
+      };
     }
 
     return { allowed: false, remaining: 0 };
