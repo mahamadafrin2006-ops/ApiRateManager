@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApiRateManager | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">⚡</span>
+            <div>
+                <h2>ApiRateManager</h2>
+                <p>API Rate Limiting Dashboard</p>
+            </div>
+        </div>
+        <div class="server-status">
+            <span class="status-dot"></span>
+            <span id="serverStatus">Checking server...</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Rate Limiter Dashboard</h1>
+            <p>Monitor, test and compare different API rate-limiting algorithms.</p>
+        </section>
+
+        <section class="card control-card">
+            <h2>Request Controls</h2>
+
+            <label for="algorithm">Select Rate Limiting Algorithm</label>
+            <select id="algorithm">
+                <option value="fixed-window">Fixed Window Counter</option>
+                <option value="sliding-window">Sliding Window Counter</option>
+                <option value="token-bucket">Token Bucket</option>
+            </select>
+
+            <label for="clientId">Client Name</label>
+            <input type="text" id="clientId" value="merchant-1"
+                   placeholder="Enter client name">
+
+            <div class="button-group">
+                <button id="singleRequestBtn" class="primary-btn">
+                    Send Single Request
+                </button>
+
+                <button id="burstRequestBtn" class="secondary-btn">
+                    Send 50 Requests
+                </button>
+
+                <button id="resetBtn" class="reset-btn">
+                    Reset
+                </button>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Total Requests</p>
+                <h2 id="totalRequests">0</h2>
+            </div>
+
+            <div class="stat-card allowed">
+                <p>Allowed Requests</p>
+                <h2 id="allowedRequests">0</h2>
+            </div>
+
+            <div class="stat-card blocked">
+                <p>Blocked Requests</p>
+                <h2 id="blockedRequests">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Success Rate</p>
+                <h2 id="successRate">0%</h2>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="section-heading">
+                <h2>Live Request Logs</h2>
+                <button id="clearLogsBtn" class="clear-btn">Clear Logs</button>
+            </div>
+
+            <div class="log-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Client</th>
+                            <th>Algorithm</th>
+                            <th>Request</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestLogs">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                No requests yet. Send your first request!
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Benchmark Comparison</h2>
+            <p class="description">
+                Compare the performance of all three rate-limiting algorithms.
+            </p>
+
+            <div class="benchmark-actions">
+                <button id="benchmarkBtn" class="primary-btn">
+                    Run Benchmark
+                </button>
+            </div>
+
+            <div id="benchmarkResults" class="benchmark-results">
+                <p>Benchmark results will appear here.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ApiRateManager | API Rate Limiting Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
