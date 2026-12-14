@@ -1,4 +1,9 @@
-const API_BASE = "http://localhost:3000";
+const API_BASE =
+  window.location.protocol === "file:" ||
+  window.location.port === "5500" ||
+  window.location.port === "5501"
+    ? "http://localhost:3000"
+    : window.location.origin;
 
 const algorithmLabels = {
   fixed: "Fixed Window",
