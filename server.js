@@ -197,10 +197,9 @@ app.use(express.static(__dirname));
 // Start server
 const PORT = process.env.PORT || 3000;
 
-const server = app.listen(PORT, () => {
-  console.log(`API Rate Manager running at http://localhost:${PORT}`);
+const server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`API Rate Manager running on port ${PORT}`);
 });
-
 server.on("error", err => {
   if (err.code === "EADDRINUSE") {
     console.error(
