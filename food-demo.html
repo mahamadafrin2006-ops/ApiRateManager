@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApiRateManager | Food Ordering Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">⚡</span>
+            <div>
+                <h2>ApiRateManager</h2>
+                <p>Real-World Food Ordering Demo</p>
+            </div>
+        </div>
+        <nav class="topbar-nav" aria-label="Primary navigation">
+            <a href="index.html" class="nav-link">Rate Limiter Dashboard</a>
+            <a href="food-demo.html" class="nav-link active">Food Ordering Demo</a>
+        </nav>
+        <div class="server-status">
+            <span class="status-dot"></span>
+            <span id="serverStatus">Checking server...</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Food Ordering Checkout Demo</h1>
+            <p id="policySummary">
+                Each restaurant and customer pair shares an independent rate-limit quota powered by the backend rate limiter.
+            </p>
+        </section>
+
+        <section class="card control-card">
+            <h2>Order Session Controls</h2>
+
+            <div class="demo-controls-grid">
+                <div>
+                    <label for="demoAlgorithm">Rate Limiting Algorithm</label>
+                    <select id="demoAlgorithm">
+                        <option value="fixed">Fixed Window Counter</option>
+                        <option value="sliding">Sliding Window Counter</option>
+                        <option value="token">Token Bucket</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="customerId">Customer ID</label>
+                    <input type="text" id="customerId" value="customer-1" placeholder="e.g. customer-1">
+                </div>
+
+                <div>
+                    <label for="restaurantFilter">Filter Restaurant</label>
+                    <select id="restaurantFilter">
+                        <option value="all">All Restaurants</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="orderQuantity">Quantity</label>
+                    <input type="number" id="orderQuantity" value="1" min="1" max="20">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="rushOrderBtn" class="secondary-btn">
+                    Simulate 10-Order Rush (First Visible Dish)
+                </button>
+                <button id="resetDemoBtn" class="reset-btn">
+                    Reset Food Demo
+                </button>
+            </div>
+
+            <div id="orderFeedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Total Order Attempts</p>
+                <h2 id="foodTotalOrders">0</h2>
+            </div>
+
+            <div class="stat-card allowed">
+                <p>Accepted Orders</p>
+                <h2 id="foodAcceptedOrders">0</h2>
+            </div>
+
+            <div class="stat-card blocked">
+                <p>Rate-Limited (429)</p>
+                <h2 id="foodBlockedOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Remaining Quota (Last)</p>
+                <h2 id="foodRemainingQuota">-</h2>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="section-heading">
+                <h2>Restaurant Menu</h2>
+                <span class="description">Click "Order Now" to test per-restaurant &amp; customer rate limits</span>
+            </div>
+            <div id="menuGrid" class="menu-grid">
+                <p class="empty-message">Loading menu...</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="section-heading">
+                <h2>Live Order &amp; Rate-Limit Log</h2>
+                <button id="refreshOrdersBtn" class="clear-btn">Refresh</button>
+            </div>
+
+            <div class="log-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Restaurant</th>
+                            <th>Dish</th>
+                            <th>Algorithm</th>
+                            <th>Remaining</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="foodOrderLogs">
+                        <tr>
+                            <td colspan="8" class="empty-message">
+                                No orders placed yet. Select a dish above to begin!
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ApiRateManager | Food Ordering Rate-Limiting Demo</p>
+    </footer>
+
+    <script src="food-demo.js"></script>
+</body>
+</html>

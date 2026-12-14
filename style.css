@@ -290,3 +290,129 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+.topbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: #dbeafe;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.nav-link.active {
+    background: #2563eb;
+    color: white;
+}
+
+.demo-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.feedback-banner {
+    margin-top: 18px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.feedback-banner.hidden {
+    display: none;
+}
+
+.feedback-banner.allowed {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.feedback-banner.blocked {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.menu-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.menu-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.restaurant-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1e40af;
+    background: #dbeafe;
+    padding: 4px 9px;
+    border-radius: 20px;
+}
+
+.menu-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.menu-card h3 {
+    font-size: 16px;
+    color: #0f172a;
+}
+
+.menu-desc {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.45;
+    flex-grow: 1;
+}
+
+@media (max-width: 900px) {
+    .demo-controls-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .demo-controls-grid,
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}

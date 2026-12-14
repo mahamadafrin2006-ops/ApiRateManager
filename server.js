@@ -1,12 +1,18 @@
 
 import express from "express";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
 
 import {
   FixedWindowCounter,
   SlidingWindowCounter,
   TokenBucket
 } from "./APIRate.js";
+import { createFoodRouter } from "./foodDemo.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 
@@ -172,9 +178,35 @@ app.post("/api/reset", (req, res) => {
   });
 });
 
+// Mount food-ordering demo routes using the existing rate-limiter instances
+app.use(
+  "/api/food",
+  createFoodRouter(algorithms, {
+    limit: LIMIT,
+    windowSeconds: WINDOW_SECONDS
+  })
+);
+
+// Serve frontend dashboards directly when visiting http://localhost:3000
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.use(express.static(__dirname));
+
 // Start server
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`API Rate Manager running on port ${PORT}`);
+const server = app.listen(PORT, () => {
+  console.log(`API Rate Manager running at http://localhost:${PORT}`);
+});
+
+server.on("error", err => {
+  if (err.code === "EADDRINUSE") {
+    console.error(
+      `Port ${PORT} is already in use. Stop the existing server on port ${PORT} before starting ApiRateManager.`
+    );
+    process.exit(1);
+  }
+  throw err;
 });

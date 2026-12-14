@@ -70,6 +70,10 @@ The backend is developed using Node.js and Express.js.
 | POST | /api/request | Processes client requests |
 | GET | /api/stats | Retrieves request statistics |
 | POST | /api/reset | Resets client statistics and limiter state |
+| GET | /api/food/menu | Returns sample restaurants and menu items |
+| POST | /api/food/order | Places a food order protected by the selected rate limiter |
+| GET | /api/food/orders | Lists accepted and rate-limited food order attempts |
+| POST | /api/food/reset | Resets food-demo orders and `food:` rate-limiter keys |
 
 ## 6. Frontend Dashboard
 
@@ -138,15 +142,29 @@ npm install
 
 ### Step 4: Start the backend
 
+**Option A — Single-click Windows launcher:**
+Double-click `START PROJECT.bat`. It frees port `3000` if an older Node server is still running, starts `server.js` from this project directory, and opens `http://localhost:3000` automatically.
+
+**Option B — Manual CLI:**
 ```bash
 npm start
 ```
 
 The backend runs on port 3000 by default.
 
-### Step 5: Open the frontend
+### Step 5: Open the dashboards
 
-Open `index.html` using the VS Code Live Server extension.
+After starting the backend, you can open either interface directly in your browser (served by Express) or via VS Code Live Server:
+
+- **Rate Limiter Dashboard:** `http://localhost:3000` (or `http://localhost:3000/index.html`)
+- **Food Ordering Demo:** `http://localhost:3000/food-demo.html` (or click **Food Ordering Demo** in the top navigation bar)
+
+### Food Ordering Demo Overview
+
+The Food Ordering Demo (`food-demo.html` + `food-demo.js` + `foodDemo.js`) demonstrates real-world API rate limiting on a restaurant checkout flow:
+- Reuses the backend's `fixed`, `sliding`, and `token` rate-limiter instances with `food:<restaurantId>:<customerId>` keys so each restaurant and customer pair has independent quota and never collides with the main dashboard's statistics.
+- Allows placing single orders (`POST /api/food/order`) or simulating a 10-order rush to observe `201 Accepted` responses vs. `429 Too Many Requests` rejections.
+- Displays live accepted/rate-limited counts, remaining quota, and a full order log (`GET /api/food/orders`), with a dedicated **Reset Food Demo** action (`POST /api/food/reset`).
 
 ## 9. Advantages
 
