@@ -3,40 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ApiRateManager | Food Ordering Demo</title>
+    <title>ApiRateManager | DesiBite Indian Food Ordering Demo</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="food-theme">
 
     <header class="topbar">
         <div class="brand">
-            <span class="brand-icon">⚡</span>
+            <span class="brand-icon" aria-hidden="true">🍛</span>
             <div>
                 <h2>ApiRateManager</h2>
-                <p>Real-World Food Ordering Demo</p>
+                <p>DesiBite • Indian Food Ordering Demo</p>
             </div>
         </div>
         <nav class="topbar-nav" aria-label="Primary navigation">
             <a href="index.html" class="nav-link">Rate Limiter Dashboard</a>
             <a href="food-demo.html" class="nav-link active">Food Ordering Demo</a>
         </nav>
-        <div class="server-status">
-            <span class="status-dot"></span>
-            <span id="serverStatus">Checking server...</span>
+        <div class="topbar-right">
+            <button id="cartToggleBtn" class="header-cart-btn" type="button" aria-label="Jump to cart">
+                <span aria-hidden="true">🛒</span>
+                <span id="headerCartCount" class="cart-badge">0</span>
+                <span id="headerCartTotal" class="header-cart-total">₹0</span>
+            </button>
+            <div class="server-status">
+                <span class="status-dot"></span>
+                <span id="serverStatus">Checking server...</span>
+            </div>
         </div>
     </header>
 
-    <main class="container">
+    <main class="container food-container">
 
-        <section class="welcome">
-            <h1>Food Ordering Checkout Demo</h1>
-            <p id="policySummary">
-                Each restaurant and customer pair shares an independent rate-limit quota powered by the backend rate limiter.
-            </p>
+        <!-- Hero Carousel -->
+        <section class="hero-carousel" id="heroCarousel" aria-label="Featured Indian cuisines">
+            <div class="hero-track" id="heroTrack">
+                <article class="hero-slide active" data-category="South Indian">
+                    <img src="images/food/masala-dosa.jpg" alt="Crispy golden Masala Dosa with sambar and chutney" class="hero-slide-img">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <span class="hero-tag">South Indian Tiffins • Starts at ₹45</span>
+                        <h1>Crispy Masala Dosa &amp; Authentic Thalis</h1>
+                        <p>Freshly steamed idlis, golden medu vadas, and banana-leaf veg meals — delivered hot and protected by live API rate limiting.</p>
+                        <button type="button" class="hero-cta-btn" data-jump-category="South Indian">
+                            Explore South Indian →
+                        </button>
+                    </div>
+                </article>
+                <article class="hero-slide" data-category="Biryani">
+                    <img src="images/food/hyderabadi-chicken-biryani.jpg" alt="Steaming Hyderabadi Chicken Biryani in a copper handi" class="hero-slide-img">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <span class="hero-tag">Royal Dum Specials • Starts at ₹130</span>
+                        <h1>Aromatic Hyderabadi Biryani</h1>
+                        <p>Saffron basmati layered with tender chicken, roasted eggs, or garden veggies, paired with cooling cucumber raita.</p>
+                        <button type="button" class="hero-cta-btn" data-jump-category="Biryani">
+                            Explore Biryani →
+                        </button>
+                    </div>
+                </article>
+                <article class="hero-slide" data-category="North Indian">
+                    <img src="images/food/paneer-butter-masala.jpg" alt="Creamy Paneer Butter Masala in a copper handi" class="hero-slide-img">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <span class="hero-tag">North Indian Classics • Starts at ₹40</span>
+                        <h1>Rich Curries &amp; Tandoori Butter Naan</h1>
+                        <p>Velvety Paneer Butter Masala, slow-cooked Dal Makhani, and fluffy Amritsari Chole Bhature straight from Punjabi Zaika.</p>
+                        <button type="button" class="hero-cta-btn" data-jump-category="North Indian">
+                            Explore North Indian →
+                        </button>
+                    </div>
+                </article>
+                <article class="hero-slide" data-category="Snacks and Beverages">
+                    <img src="images/food/masala-chai.jpg" alt="Steaming kulhad Masala Chai with whole spices" class="hero-slide-img">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <span class="hero-tag">Chai &amp; Chaat • Starts at ₹20</span>
+                        <h1>Evening Samosa, Pav Bhaji &amp; Masala Chai</h1>
+                        <p>Crisp samosas, buttered Mumbai pav bhaji, creamy Alphonso mango lassi, and piping hot kulhad chai.</p>
+                        <button type="button" class="hero-cta-btn" data-jump-category="Snacks and Beverages">
+                            Explore Snacks &amp; Drinks →
+                        </button>
+                    </div>
+                </article>
+            </div>
+            <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Previous slide">‹</button>
+            <button type="button" class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Next slide">›</button>
+            <div class="hero-dots" id="heroDots" role="tablist" aria-label="Carousel slides"></div>
         </section>
 
-        <section class="card control-card">
-            <h2>Order Session Controls</h2>
+        <!-- Rate-Limit Policy & Session Controls -->
+        <section class="card control-card food-control-card">
+            <div class="control-header-row">
+                <div>
+                    <h2>Order Session &amp; Rate-Limit Controls</h2>
+                    <p id="policySummary" class="description">
+                        Each kitchen and customer pair shares an independent rate-limit quota powered by the backend rate limiter.
+                    </p>
+                </div>
+                <span class="live-policy-pill">⚡ Live Rate Limiter Active</span>
+            </div>
 
             <div class="demo-controls-grid">
                 <div>
@@ -54,23 +120,23 @@
                 </div>
 
                 <div>
-                    <label for="restaurantFilter">Filter Restaurant</label>
+                    <label for="restaurantFilter">Filter Kitchen / Category</label>
                     <select id="restaurantFilter">
-                        <option value="all">All Restaurants</option>
+                        <option value="all">All Kitchens &amp; Categories</option>
                     </select>
                 </div>
 
                 <div>
-                    <label for="orderQuantity">Quantity</label>
+                    <label for="orderQuantity">Quick Order Qty</label>
                     <input type="number" id="orderQuantity" value="1" min="1" max="20">
                 </div>
             </div>
 
             <div class="button-group">
-                <button id="rushOrderBtn" class="secondary-btn">
+                <button id="rushOrderBtn" class="secondary-btn" type="button">
                     Simulate 10-Order Rush (First Visible Dish)
                 </button>
-                <button id="resetDemoBtn" class="reset-btn">
+                <button id="resetDemoBtn" class="reset-btn" type="button">
                     Reset Food Demo
                 </button>
             </div>
@@ -78,7 +144,8 @@
             <div id="orderFeedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
         </section>
 
-        <section class="stats-grid">
+        <!-- Rate-Limiting Stats -->
+        <section class="stats-grid food-stats-grid">
             <div class="stat-card">
                 <p>Total Order Attempts</p>
                 <h2 id="foodTotalOrders">0</h2>
@@ -100,20 +167,100 @@
             </div>
         </section>
 
-        <section class="card">
-            <div class="section-heading">
-                <h2>Restaurant Menu</h2>
-                <span class="description">Click "Order Now" to test per-restaurant &amp; customer rate limits</span>
+        <!-- Category Filter & Search -->
+        <section class="menu-toolbar">
+            <div id="categoryPills" class="category-pills" role="tablist" aria-label="Food categories">
+                <button type="button" class="category-pill active" data-category="all">All Dishes</button>
             </div>
-            <div id="menuGrid" class="menu-grid">
-                <p class="empty-message">Loading menu...</p>
+            <div class="search-box">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input type="search" id="menuSearch" placeholder="Search dosa, biryani, paneer, chai..." aria-label="Search menu items">
             </div>
         </section>
 
+        <!-- Main Food Ordering Workspace: Menu & Carousels + Sticky Cart -->
+        <div class="food-workspace">
+            <div class="food-menu-column">
+
+                <!-- Featured Dishes Carousel -->
+                <section class="card carousel-section" id="featuredSection">
+                    <div class="section-heading">
+                        <div>
+                            <h2>🔥 Bestsellers &amp; Chef's Picks</h2>
+                            <span class="description">Swipe or use arrows to browse our most-ordered Indian dishes</span>
+                        </div>
+                        <div class="carousel-nav-btns">
+                            <button type="button" class="carousel-arrow" data-scroll-target="featuredTrack" data-scroll-dir="-1" aria-label="Scroll featured left">‹</button>
+                            <button type="button" class="carousel-arrow" data-scroll-target="featuredTrack" data-scroll-dir="1" aria-label="Scroll featured right">›</button>
+                        </div>
+                    </div>
+                    <div id="featuredTrack" class="dish-carousel-track">
+                        <p class="empty-message">Loading bestsellers...</p>
+                    </div>
+                </section>
+
+                <!-- Categorized Menu Carousels / Filtered Grid -->
+                <section id="menuGrid" class="menu-sections-wrapper" aria-label="Indian food menu">
+                    <div class="card">
+                        <p class="empty-message">Loading Indian food menu...</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Order Cart & Checkout Sidebar -->
+            <aside class="cart-column" id="cartSection" aria-label="Shopping cart">
+                <div class="card cart-card">
+                    <div class="section-heading cart-heading">
+                        <div>
+                            <h2>Your Order Cart</h2>
+                            <span id="cartItemSummary" class="description">0 items selected</span>
+                        </div>
+                        <button id="clearCartBtn" class="clear-btn cart-clear-btn" type="button" disabled>Clear</button>
+                    </div>
+
+                    <div id="cartItems" class="cart-items-list">
+                        <div class="cart-empty">
+                            <span class="cart-empty-icon" aria-hidden="true">🍽️</span>
+                            <p>Your cart is empty</p>
+                            <span>Add South Indian tiffins, North Indian curries, biryani, or chai to begin.</span>
+                        </div>
+                    </div>
+
+                    <div class="cart-bill">
+                        <div class="bill-row">
+                            <span>Item Total</span>
+                            <strong id="cartSubtotal">₹0</strong>
+                        </div>
+                        <div class="bill-row">
+                            <span>Delivery Fee</span>
+                            <span class="free-delivery">FREE</span>
+                        </div>
+                        <div class="bill-row bill-total">
+                            <span>Grand Total</span>
+                            <strong id="cartTotal">₹0</strong>
+                        </div>
+                    </div>
+
+                    <button id="placeCartOrderBtn" class="primary-btn place-order-btn" type="button" disabled>
+                        Place Order • ₹0
+                    </button>
+                    <p class="cart-note">
+                        Each item submits through <code>POST /api/food/order</code> using the active rate limiter. Adding 6+ items rapidly triggers HTTP <code>429</code>!
+                    </p>
+
+                    <div id="orderConfirmation" class="order-confirmation hidden" role="status" aria-live="polite"></div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Live Order & Rate-Limit Log -->
         <section class="card">
             <div class="section-heading">
-                <h2>Live Order &amp; Rate-Limit Log</h2>
-                <button id="refreshOrdersBtn" class="clear-btn">Refresh</button>
+                <div>
+                    <h2>Live Order &amp; Rate-Limit Log</h2>
+                    <span class="description">Real-time record of accepted (201) and rate-limited (429) Indian food orders</span>
+                </div>
+                <button id="refreshOrdersBtn" class="clear-btn" type="button">Refresh</button>
             </div>
 
             <div class="log-container">
@@ -123,7 +270,7 @@
                             <th>Time</th>
                             <th>Order ID</th>
                             <th>Customer</th>
-                            <th>Restaurant</th>
+                            <th>Kitchen</th>
                             <th>Dish</th>
                             <th>Algorithm</th>
                             <th>Remaining</th>
@@ -133,7 +280,7 @@
                     <tbody id="foodOrderLogs">
                         <tr>
                             <td colspan="8" class="empty-message">
-                                No orders placed yet. Select a dish above to begin!
+                                No orders placed yet. Add dishes to your cart or click Order Now to begin!
                             </td>
                         </tr>
                     </tbody>
@@ -144,7 +291,7 @@
     </main>
 
     <footer>
-        <p>ApiRateManager | Food Ordering Rate-Limiting Demo</p>
+        <p>ApiRateManager | DesiBite Indian Food Ordering Rate-Limiting Demo</p>
     </footer>
 
     <script src="food-demo.js"></script>

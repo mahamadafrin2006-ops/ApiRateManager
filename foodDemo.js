@@ -2,70 +2,242 @@ import express from "express";
 
 const RESTAURANTS = [
   {
-    id: "spice-garden",
-    name: "Spice Garden",
-    cuisine: "Indian Kitchen"
+    id: "dakshin-delights",
+    name: "Dakshin Delights",
+    cuisine: "South Indian"
   },
   {
-    id: "urban-burger",
-    name: "Urban Burger",
-    cuisine: "Burgers & Fries"
+    id: "punjabi-zaika",
+    name: "Punjabi Zaika",
+    cuisine: "North Indian"
   },
   {
-    id: "sakura-sushi",
-    name: "Sakura Sushi",
-    cuisine: "Japanese Kitchen"
+    id: "nizams-biryani",
+    name: "Nizam's Biryani House",
+    cuisine: "Biryani"
+  },
+  {
+    id: "chai-chaat-corner",
+    name: "Chai & Chaat Corner",
+    cuisine: "Snacks and Beverages"
   }
 ];
 
 const MENU_ITEMS = [
+  // South Indian
   {
-    id: "butter-chicken",
-    restaurantId: "spice-garden",
-    restaurantName: "Spice Garden",
-    name: "Butter Chicken Bowl",
-    description: "Creamy tomato curry with basmati rice and warm naan.",
-    price: 14.5
+    id: "masala-dosa",
+    restaurantId: "dakshin-delights",
+    restaurantName: "Dakshin Delights",
+    category: "South Indian",
+    name: "Masala Dosa",
+    description: "Crispy golden rice crepe filled with spiced potato masala, coconut chutney, and hot sambar.",
+    price: 80,
+    isVeg: true,
+    featured: true,
+    rating: 4.8,
+    prepTime: "15-20 mins",
+    image: "images/food/masala-dosa.jpg"
   },
   {
-    id: "paneer-tikka",
-    restaurantId: "spice-garden",
-    restaurantName: "Spice Garden",
-    name: "Paneer Tikka Wrap",
-    description: "Char-grilled paneer, mint chutney, and pickled onions.",
-    price: 11.0
+    id: "idli-sambar",
+    restaurantId: "dakshin-delights",
+    restaurantName: "Dakshin Delights",
+    category: "South Indian",
+    name: "Idli Sambar",
+    description: "Soft steamed rice cakes served with aromatic lentil sambar and fresh coconut chutney.",
+    price: 50,
+    isVeg: true,
+    featured: false,
+    rating: 4.6,
+    prepTime: "10-15 mins",
+    image: "images/food/idli-sambar.jpg"
   },
   {
-    id: "smash-burger",
-    restaurantId: "urban-burger",
-    restaurantName: "Urban Burger",
-    name: "Classic Smash Burger",
-    description: "Double seared patty, aged cheddar, house sauce, brioche bun.",
-    price: 12.0
+    id: "medu-vada",
+    restaurantId: "dakshin-delights",
+    restaurantName: "Dakshin Delights",
+    category: "South Indian",
+    name: "Medu Vada",
+    description: "Crispy golden lentil fritters with curry leaves, served piping hot with chutney and sambar.",
+    price: 45,
+    isVeg: true,
+    featured: false,
+    rating: 4.5,
+    prepTime: "12-18 mins",
+    image: "images/food/medu-vada.jpg"
   },
   {
-    id: "truffle-fries",
-    restaurantId: "urban-burger",
-    restaurantName: "Urban Burger",
-    name: "Truffle Parmesan Fries",
-    description: "Crispy shoestring fries tossed with herbs and parmesan.",
-    price: 6.5
+    id: "veg-meals",
+    restaurantId: "dakshin-delights",
+    restaurantName: "Dakshin Delights",
+    category: "South Indian",
+    name: "Veg Meals",
+    description: "Traditional South Indian thali with steamed rice, sambar, rasam, poriyal, curd, papad, and sweet.",
+    price: 120,
+    isVeg: true,
+    featured: true,
+    rating: 4.7,
+    prepTime: "20-25 mins",
+    image: "images/food/veg-meals.jpg"
+  },
+  // North Indian
+  {
+    id: "paneer-butter-masala",
+    restaurantId: "punjabi-zaika",
+    restaurantName: "Punjabi Zaika",
+    category: "North Indian",
+    name: "Paneer Butter Masala",
+    description: "Soft cottage cheese cubes simmered in rich velvety tomato-butter gravy finished with fresh cream.",
+    price: 160,
+    isVeg: true,
+    featured: true,
+    rating: 4.9,
+    prepTime: "20-25 mins",
+    image: "images/food/paneer-butter-masala.jpg"
   },
   {
-    id: "salmon-roll",
-    restaurantId: "sakura-sushi",
-    restaurantName: "Sakura Sushi",
-    name: "Spicy Salmon Roll",
-    description: "Fresh Atlantic salmon, cucumber, avocado, and spicy mayo.",
-    price: 13.5
+    id: "chole-bhature",
+    restaurantId: "punjabi-zaika",
+    restaurantName: "Punjabi Zaika",
+    category: "North Indian",
+    name: "Chole Bhature",
+    description: "Two fluffy golden bhature paired with slow-spiced Amritsari chickpea curry and pickled onions.",
+    price: 100,
+    isVeg: true,
+    featured: true,
+    rating: 4.7,
+    prepTime: "15-22 mins",
+    image: "images/food/chole-bhature.jpg"
   },
   {
-    id: "tonkotsu-ramen",
-    restaurantId: "sakura-sushi",
-    restaurantName: "Sakura Sushi",
-    name: "Tonkotsu Ramen",
-    description: "Rich pork broth, chashu, soft-boiled egg, and scallions.",
-    price: 15.0
+    id: "butter-naan",
+    restaurantId: "punjabi-zaika",
+    restaurantName: "Punjabi Zaika",
+    category: "North Indian",
+    name: "Butter Naan",
+    description: "Hand-stretched tandoor flatbread brushed generously with melted butter and fresh coriander.",
+    price: 40,
+    isVeg: true,
+    featured: false,
+    rating: 4.6,
+    prepTime: "10-15 mins",
+    image: "images/food/butter-naan.jpg"
+  },
+  {
+    id: "dal-makhani",
+    restaurantId: "punjabi-zaika",
+    restaurantName: "Punjabi Zaika",
+    category: "North Indian",
+    name: "Dal Makhani",
+    description: "Slow-simmered black lentils cooked overnight with butter, aromatic spices, and cream swirl.",
+    price: 140,
+    isVeg: true,
+    featured: false,
+    rating: 4.8,
+    prepTime: "20-25 mins",
+    image: "images/food/dal-makhani.jpg"
+  },
+  // Biryani
+  {
+    id: "hyderabadi-chicken-biryani",
+    restaurantId: "nizams-biryani",
+    restaurantName: "Nizam's Biryani House",
+    category: "Biryani",
+    name: "Hyderabadi Chicken Biryani",
+    description: "Saffron-infused dum basmati rice layered with spiced tender chicken, crispy onions, mint, and raita.",
+    price: 180,
+    isVeg: false,
+    featured: true,
+    rating: 4.9,
+    prepTime: "25-30 mins",
+    image: "images/food/hyderabadi-chicken-biryani.jpg"
+  },
+  {
+    id: "veg-biryani",
+    restaurantId: "nizams-biryani",
+    restaurantName: "Nizam's Biryani House",
+    category: "Biryani",
+    name: "Veg Biryani",
+    description: "Fragrant basmati rice dum-cooked with garden vegetables, paneer, cashews, mint, and cooling raita.",
+    price: 130,
+    isVeg: true,
+    featured: false,
+    rating: 4.6,
+    prepTime: "20-25 mins",
+    image: "images/food/veg-biryani.jpg"
+  },
+  {
+    id: "egg-biryani",
+    restaurantId: "nizams-biryani",
+    restaurantName: "Nizam's Biryani House",
+    category: "Biryani",
+    name: "Egg Biryani",
+    description: "Aromatic Hyderabadi biryani topped with golden masala-roasted eggs, saffron rice, and raita.",
+    price: 150,
+    isVeg: false,
+    isEgg: true,
+    featured: false,
+    rating: 4.7,
+    prepTime: "20-28 mins",
+    image: "images/food/egg-biryani.jpg"
+  },
+  // Snacks and Beverages
+  {
+    id: "samosa",
+    restaurantId: "chai-chaat-corner",
+    restaurantName: "Chai & Chaat Corner",
+    category: "Snacks and Beverages",
+    name: "Samosa",
+    description: "Crispy flaky pastry filled with spiced potato and green peas, served with mint and tamarind chutneys.",
+    price: 25,
+    isVeg: true,
+    featured: false,
+    rating: 4.7,
+    prepTime: "10-12 mins",
+    image: "images/food/samosa.jpg"
+  },
+  {
+    id: "pav-bhaji",
+    restaurantId: "chai-chaat-corner",
+    restaurantName: "Chai & Chaat Corner",
+    category: "Snacks and Beverages",
+    name: "Pav Bhaji",
+    description: "Mumbai-style buttered spiced vegetable mash served with toasted pav rolls, onions, and lemon.",
+    price: 90,
+    isVeg: true,
+    featured: true,
+    rating: 4.8,
+    prepTime: "15-20 mins",
+    image: "images/food/pav-bhaji.jpg"
+  },
+  {
+    id: "mango-lassi",
+    restaurantId: "chai-chaat-corner",
+    restaurantName: "Chai & Chaat Corner",
+    category: "Snacks and Beverages",
+    name: "Mango Lassi",
+    description: "Chilled thick Alphonso mango yogurt smoothie garnished with saffron strands and pistachios.",
+    price: 60,
+    isVeg: true,
+    featured: true,
+    rating: 4.8,
+    prepTime: "5-10 mins",
+    image: "images/food/mango-lassi.jpg"
+  },
+  {
+    id: "masala-chai",
+    restaurantId: "chai-chaat-corner",
+    restaurantName: "Chai & Chaat Corner",
+    category: "Snacks and Beverages",
+    name: "Masala Chai",
+    description: "Traditional kulhad spiced milk tea brewed fresh with ginger, cardamom, cinnamon, and Assam tea.",
+    price: 20,
+    isVeg: true,
+    featured: false,
+    rating: 4.9,
+    prepTime: "5-8 mins",
+    image: "images/food/masala-chai.jpg"
   }
 ];
 
@@ -113,6 +285,8 @@ export function createFoodRouter(algorithms, config = {}) {
     res.json({
       limit: config.limit ?? null,
       windowSeconds: config.windowSeconds ?? null,
+      currency: "INR",
+      currencySymbol: "₹",
       restaurants: RESTAURANTS,
       items: MENU_ITEMS
     });
